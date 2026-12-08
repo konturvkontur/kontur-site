@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 18%;
+    --primary: 0 0% 20%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 18%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 18%;
+    --destructive: 0 0% 35%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 82%;
+    --input: 0 0% 75%;
+    --ring: 0 0% 35%;
+    --radius: 0.125rem;
+    --sidebar-background: 0 0% 96%;
+    --sidebar-foreground: 0 0% 18%;
+    --sidebar-primary: 0 0% 20%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 90%;
+    --sidebar-accent-foreground: 0 0% 18%;
+    --sidebar-border: 0 0% 82%;
+    --sidebar-ring: 0 0% 35%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: Arial, Helvetica, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+@layer components {
+  .site-header {
+    @apply fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur;
+  }
+
+  .site-header-scrolled {
+    @apply shadow-sm;
+  }
+
+  .wire-button {
+    @apply inline-flex min-h-[44px] items-center justify-center border border-slate-500 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .wire-button-primary {
+    @apply border-slate-700 bg-slate-700 text-white hover:bg-slate-800;
+  }
+
+  .wire-nav-link {
+    @apply min-h-[44px] border border-transparent px-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500;
+  }
+
+  .wire-nav-link-active {
+    @apply border-slate-700 bg-slate-100 text-slate-900;
+  }
+
+  .wire-panel {
+    @apply border border-slate-300 bg-white;
+  }
+
+  .wire-box {
+    @apply border border-slate-300 bg-slate-100;
+  }
+
+  .wire-title {
+    @apply text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl;
+  }
+
+  .wire-subtitle {
+    @apply mt-3 text-base leading-7 text-slate-600;
+  }
+
+  .wire-kicker {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-slate-500;
+  }
+
+  .wire-input {
+    @apply min-h-[48px] w-full border border-slate-400 bg-white px-3 py-2 text-base text-slate-900 transition placeholder:text-slate-400 focus:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-300;
+  }
+
+  .wire-textarea {
+    @apply min-h-[120px] resize-y;
+  }
+
+  .wire-error {
+    @apply text-sm font-semibold text-slate-700;
+  }
+
+  .wire-chip {
+    @apply inline-flex min-h-[40px] items-center border border-slate-400 px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500;
+  }
+
+  .wire-chip-active {
+    @apply border-slate-800 bg-slate-800 text-white hover:bg-slate-800;
+  }
+
+  .mobile-menu {
+    @apply pointer-events-none fixed inset-0 z-[60];
+  }
+
+  .mobile-menu-open {
+    @apply pointer-events-auto;
+  }
+
+  .mobile-menu-backdrop {
+    @apply absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-200;
+  }
+
+  .mobile-menu-open .mobile-menu-backdrop {
+    @apply opacity-100;
+  }
+
+  .mobile-menu-panel {
+    @apply absolute inset-x-3 top-3 max-h-[calc(100dvh-1.5rem)] translate-y-[-8px] overflow-y-auto border bg-white opacity-0 shadow-2xl transition duration-200;
+  }
+
+  .mobile-menu-open .mobile-menu-panel {
+    @apply translate-y-0 opacity-100;
+  }
+
+  .modal-root {
+    @apply fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6;
+  }
+
+  .modal-backdrop {
+    @apply absolute inset-0 cursor-pointer bg-black/40;
+  }
+
+  .modal-panel {
+    @apply relative max-h-[88dvh] w-full max-w-2xl overflow-y-auto border bg-white p-6 shadow-2xl sm:p-8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
